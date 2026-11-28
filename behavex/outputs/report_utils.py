@@ -382,28 +382,17 @@ def match_for_execution_v1(tags, tags_filter):
     Returns:
         bool: True if tags match the filter expression
     """
-    # Check filter regex pattern
-    tag_re = re.compile(r'@?[\w\d\-_.]+')
+    # Tags can hold any non-space character, so evaluate only True/False and the operators.
+    scenario_tags = {_strip_at(tag) for tag in tags}
+    tokens = [
+        token if token in ('(', ')', 'and', 'or', 'not') else str(_strip_at(token) in scenario_tags)
+        for token in tags_filter.split()
+    ]
+    return not tokens or eval(' '.join(tokens))  # nosec
 
-    # Set scenario tags in filter
-    for tag in tags:
-        # Try with and without @
-        def replace(arroba, x, y):
-            return re.sub(r'^{}{}$'.format(arroba, x), 'True', y)
 
-        if tags_filter:  # Defensive check
-            tags_filter = ' '.join(
-                [replace('@', tag, tag_) for tag_ in tags_filter.split()]
-            )
-            tags_filter = ' '.join([replace('', tag, tag_) for tag_ in tags_filter.split()])
-
-    # Set all other tags to False
-    if tags_filter:
-        for tag in tag_re.findall(tags_filter):
-            if tag not in ('not', 'and', 'or', 'True', 'False'):
-                tags_filter = tags_filter.replace(tag + ' ', 'False ')
-
-    return tags_filter == '' or eval(tags_filter)  # nosec
+def _strip_at(tag):
+    return tag[1:] if tag.startswith('@') else tag
 
 
 def match_for_execution_v2(tags, tags_filter):

@@ -9,7 +9,7 @@ Feature: Passing Tests
     Given a passing condition
     Then I perform the condition
 
-  @PASSING_TAG_2
+  @PASSING_TAG_2 @PASSING/TAG_2
   Scenario: This test should pass and contains another tag
     Given a passing condition
     Then I perform the condition
