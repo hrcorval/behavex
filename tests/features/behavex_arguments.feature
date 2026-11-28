@@ -32,6 +32,8 @@ Feature: Behavex arguments
       | equal              | 2                  | feature         | -t=@PASSING_TAG_1,@PASSING_TAG_2,@PASSING_TAG_3     |
       | blank              | 2                  | feature         | -t @PASSING_TAG_1,PASSING_TAG_3 -t ~@PASSING_TAG_2  |
       | equal              | 2                  | feature         | -t @PASSING_TAG_1,PASSING_TAG_3 -t ~@PASSING_TAG_2  |
+      | blank              | 1                  | scenario        | -t @PASSING_TAG_1,@PASSING/TAG_2                    |
+      | blank              | 1                  | scenario        | -t ~@PASSING/TAG_2                                  |
     Examples:
       | argument_separator | parallel_processes | parallel_scheme | tags   |
       | blank              | 1                  | scenario        |        |
